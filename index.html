@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚛️ Chemistry 3D Simulator - JEE Advanced</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dat.gui@0.7.9/build/dat.gui.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1 class="logo-text">⚛️ Chemistry 3D Simulator</h1>
+                <p class="tagline">Master Atomic Structure & Molecular Bonding</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-value">10</span>
+                    <span class="stat-label">Modules</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">100+</span>
+                    <span class="stat-label">Concepts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">JEE</span>
+                    <span class="stat-label">Advanced</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Module Selector -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>📚 Modules</h2>
+                    <span class="module-counter">1/10</span>
+                </div>
+                <div class="module-grid">
+                    <button class="module-btn active" data-module="atomic-structure">
+                        <span class="btn-icon">⚛️</span>
+                        <span class="btn-text">Atomic<br>Structure</span>
+                    </button>
+                    <button class="module-btn" data-module="ionic-bonding">
+                        <span class="btn-icon">➕</span>
+                        <span class="btn-text">Ionic<br>Bonding</span>
+                    </button>
+                    <button class="module-btn" data-module="covalent-bonding">
+                        <span class="btn-icon">🔗</span>
+                        <span class="btn-text">Covalent<br>Bonding</span>
+                    </button>
+                    <button class="module-btn" data-module="fajans-rules">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Fajans<br>Rules</span>
+                    </button>
+                    <button class="module-btn" data-module="bond-parameters">
+                        <span class="btn-icon">📏</span>
+                        <span class="btn-text">Bond<br>Parameters</span>
+                    </button>
+                    <button class="module-btn" data-module="vbt">
+                        <span class="btn-icon">🎯</span>
+                        <span class="btn-text">VBT &<br>Hybrid</span>
+                    </button>
+                    <button class="module-btn" data-module="vsepr">
+                        <span class="btn-icon">🔺</span>
+                        <span class="btn-text">VSEPR<br>Theory</span>
+                    </button>
+                    <button class="module-btn" data-module="mot">
+                        <span class="btn-icon">⚙️</span>
+                        <span class="btn-text">Molecular<br>Orbital</span>
+                    </button>
+                    <button class="module-btn" data-module="hydrogen-bonding">
+                        <span class="btn-icon">💧</span>
+                        <span class="btn-text">H-Bond<br>ing</span>
+                    </button>
+                    <button class="module-btn" data-module="challenges">
+                        <span class="btn-icon">🎮</span>
+                        <span class="btn-text">Chall<br>enges</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Controls Panel -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>⚙️ Controls</h2>
+                </div>
+                <div class="controls-wrapper">
+                    <div id="gui-container"></div>
+                </div>
+            </section>
+
+            <!-- Info Panel -->
+            <section class="panel info-panel">
+                <div class="panel-header">
+                    <h2>ℹ️ Information</h2>
+                </div>
+                <div class="info-content" id="info-content">
+                    <div class="loading-animation">
+                        <div class="spinner"></div>
+                        <p>Loading module...</p>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Viewport -->
+        <div class="viewport-wrapper" id="viewport-wrapper">
+            <canvas id="three-canvas"></canvas>
+            
+            <!-- Floating Info Card -->
+            <div class="floating-info">
+                <div class="info-card">
+                    <h3 id="molecule-name">Select a Module</h3>
+                    <div id="molecule-formula" class="formula-display"></div>
+                </div>
+            </div>
+
+            <!-- Tooltip -->
+            <div id="tooltip" class="tooltip"></div>
+
+            <!-- Keyboard Help -->
+            <div class="help-overlay" id="help-overlay">
+                <div class="help-content">
+                    <h3>🎮 Controls</h3>
+                    <ul>
+                        <li><strong>Left Mouse</strong> - Rotate</li>
+                        <li><strong>Mouse Wheel</strong> - Zoom</li>
+                        <li><strong>Right Click + Drag</strong> - Pan</li>
+                        <li><strong>Space</strong> - Reset View</li>
+                    </ul>
+                    <button class="close-help">Close</button>
+                </div>
+            </div>
+
+            <!-- Help Button -->
+            <button class="help-button" id="help-btn">?</button>
+        </div>
+    </div>
+
+    <!-- Scripts in correct order -->
+    <script src="js/Utils.js"></script>
+    <script src="js/AtomicStructure.js"></script>
+    <script src="js/IonicBonding.js"></script>
+    <script src="js/CovalentBonding.js"></script>
+    <script src="js/FajansRules.js"></script>
+    <script src="js/BondParameters.js"></script>
+    <script src="js/VBT.js"></script>
+    <script src="js/VSEPR.js"></script>
+    <script src="js/MOT.js"></script>
+    <script src="js/HydrogenBonding.js"></script>
+    <script src="js/Challenges.js"></script>
+    <script src="js/Main.js"></script>
+</body>
+</html>
